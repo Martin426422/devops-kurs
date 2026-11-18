@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Mon, 16 Nov 2026 16:05:43 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+<html>
+<head><title>Index of /pobierz/</title></head>
+<body>
+<h1>Index of /pobierz/</h1><hr><pre><a href="../">../</a>
+<a href="plik1.txt">plik1.txt</a>                                          16-Nov-2026 16:53       7
+<a href="plik2.txt">plik2.txt</a>                                          16-Nov-2026 16:53       7
+<a href="plik3.txt">plik3.txt</a>                                          16-Nov-2026 16:53       7
+</pre><hr></body>
+</html>
