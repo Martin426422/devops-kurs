@@ -1,0 +1,8 @@
+      name       |                                           setting                                            | unit 
+-----------------+----------------------------------------------------------------------------------------------+------
+ archive_command | test ! -f /var/backups/postgres/wal_archive/%f && cp %p /var/backups/postgres/wal_archive/%f | 
+ archive_mode    | on                                                                                           | 
+ archive_timeout | 300                                                                                          | s
+ wal_level       | replica                                                                                      | 
+(4 rows)
+

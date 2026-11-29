@@ -1,0 +1,5 @@
+ odzyskane_komentarze 
+----------------------
+                  500
+(1 row)
+

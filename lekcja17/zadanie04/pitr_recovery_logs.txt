@@ -1,0 +1,6 @@
+2026-11-29 19:05:04.280 CET [12840] LOG:  database system is ready to accept connections
+2026-11-29 21:54:08.144 CET [14797] LOG:  database system is ready to accept connections
+2026-11-29 21:56:17.375 CET [15000] LOG:  starting point-in-time recovery to 2026-11-29 21:55:17.551318+01
+2026-11-29 21:56:17.391 CET [14994] LOG:  database system is ready to accept read-only connections
+2026-11-29 21:56:17.393 CET [15000] LOG:  recovery stopping before commit of transaction 786, time 2026-11-29 21:55:17.551744+01
+2026-11-29 21:56:17.464 CET [14994] LOG:  database system is ready to accept connections
