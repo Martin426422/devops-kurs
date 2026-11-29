@@ -1,0 +1,8 @@
+SELECT
+    u.username,
+    COUNT(c.id)
+FROM users u
+JOIN comments c
+ON u.id = c.user_id
+GROUP BY u.username
+ORDER BY COUNT(c.id) DESC;

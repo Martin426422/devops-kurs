@@ -1,0 +1,7 @@
+SELECT
+    u.username,
+    COUNT(a.id)
+FROM users u
+LEFT JOIN articles a
+ON u.id = a.user_id
+GROUP BY u.username;

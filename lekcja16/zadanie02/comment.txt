@@ -1,0 +1,9 @@
+UZASADNIENIE 3NF:
+Baza spełnia 3NF, ponieważ nie powiela danych i trzyma każdą informację tylko w jednym miejscu:
+- 1NF: Każda komórka zawiera jedną wartość
+	(brak list po przecinku; relacja N:M artykuły-tagi jest rozbita przez tabelę article_tags).
+- 2NF: Każda tabela opisuje tylko jeden obiekt i ma pojedynczy klucz główny (id) lub
+	składa się wyłącznie z kluczy obcych (article_tags).
+- 3NF: Brak zależności przechodnich – tabela articles przechowuje tylko klucze obce 
+	(user_id, category_id) zamiast dublować nazwę kategorii czy dane autora. 
+	Zmiana nazwy kategorii wymaga edycji tylko jednego rekordu w tabeli categories.

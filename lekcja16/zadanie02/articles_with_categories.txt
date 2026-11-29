@@ -1,0 +1,6 @@
+SELECT
+    a.title,
+    c.name
+FROM articles a
+JOIN categories c
+ON a.category_id = c.id;
