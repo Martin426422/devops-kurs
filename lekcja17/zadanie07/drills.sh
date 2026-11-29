@@ -22,7 +22,7 @@ wait $TRAFFIC_PID
 LEADER_NODE=$(patronictl -c /tmp/shop_ha/node1.yml list | awk '/Leader/ {print $2}')
 echo "Zabijam lidera: $LEADER_NODE"
 START_TS=$(date +%s)
-sudo pkill -f "patroni /tmp/shop_ha/${LEADER_NODE}.yml"
+sudo kill -9 $(pgrep -f "${LEADER_NODE}.yml")
 
 until psql -h 127.0.0.1 -p 6432 -U shop_app -d shop_rw -c "INSERT INTO shop_events(event_type, amount_grosze) VALUES ('after_failover', 2500);" >/dev/null 2>&1; do
   sleep 1

@@ -32,15 +32,15 @@ listen rw
   option httpchk GET /primary
   http-check expect status 200
   server n1 127.0.0.1:5434 check port 18011 inter 1s fall 2 rise 1
-  server n2 127.0.0.1:5435 check port 18009 inter 1s fall 2 rise 1
-  server n3 127.0.0.1:5436 check port 18010 inter 1s fall 2 rise 1
+  server n2 127.0.0.1:5435 check port 18012 inter 1s fall 2 rise 1
+  server n3 127.0.0.1:5436 check port 18013 inter 1s fall 2 rise 1
 listen ro
   bind 127.0.0.1:5001
   option httpchk GET /replica
   http-check expect status 200
   server n1 127.0.0.1:5434 check port 18011 inter 1s fall 2 rise 1
-  server n2 127.0.0.1:5435 check port 18009 inter 1s fall 2 rise 1
-  server n3 127.0.0.1:5436 check port 18010 inter 1s fall 2 rise 1
+  server n2 127.0.0.1:5435 check port 18012 inter 1s fall 2 rise 1
+  server n3 127.0.0.1:5436 check port 18013 inter 1s fall 2 rise 1
 EOH"
 sudo -u postgres haproxy -D -f /tmp/shop_ha/haproxy.cfg
 
