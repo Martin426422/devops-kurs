@@ -22,7 +22,7 @@ for i in 1 2 3; do
   sudo -u postgres bash -c "cat << EOP > /tmp/shop_ha/node${i}.yml
 scope: shop
 name: node${i}
-restapi: { listen: 127.0.0.1:$((18010+i)), connect_address: 127.0.0.1:$((18010+i)) }
+restapi: { listen: 127.0.0.1:$((28010+i)), connect_address: 127.0.0.1:$((28010+i)) }
 etcd3: { hosts: 127.0.0.1:12379 }
 bootstrap:
   dcs:

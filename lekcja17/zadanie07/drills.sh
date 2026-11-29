@@ -4,8 +4,8 @@ source .env
 export PGPASSWORD="$DB_PASS"
 
 # 1. Wgranie partycji + kopia pelna (RPO <= 1 min dzieki WAL + archive_timeout=60)
-# 01_partitions.sql juz wgrane
-pg_basebackup -h 127.0.0.1 -p 5000 -U replicator -D /var/backups/shop_wal/base/full -F p -X fetch
+psql -h 127.0.0.1 -p 6432 -U shop_app -d shop_rw -f 01_partitions.sql
+sudo chmod 755 /var/backups/shop_wal && sudo chown -R $USER:$USER /var/backups/shop_wal/base && pg_basebackup -h 127.0.0.1 -p 5000 -U replicator -D /var/backups/shop_wal/base/full -F p -X fetch
 
 # 2. Ruch w tle przez HAProxy->PgBouncer i migracja expand-contract na zywo
 (for i in $(seq 1 30); do
@@ -31,4 +31,4 @@ END_TS=$(date +%s)
 
 echo "PRZERWA W ZAPISACH (RTO): $((END_TS - START_TS)) sek. (limit <= 120s)"
 patronictl -c /tmp/shop_ha/node1.yml list
-psql -h 127.0.0.1 -p 6432 -U shop_app -d shop_ro -c "SELECT count(*) AS total_events FROM shop_events;"
+psql -h 127.0.0.1 -p 6432 -U shop_app -d shop_rw -c "SELECT count(*) AS total_events FROM shop_events;"
