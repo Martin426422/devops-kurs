@@ -1,0 +1,3 @@
+worker_processes: 1
+log_level: debug
+domain_name: dev.example.local

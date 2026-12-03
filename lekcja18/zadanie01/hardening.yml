@@ -1,0 +1,67 @@
+---
+- name: Hardening
+  hosts: servers
+  become: true
+
+  tasks:
+
+    - name: Instalacja pakietow
+      apt:
+        name:
+          - htop
+          - vim
+          - unattended-upgrades
+        state: present
+        update_cache: true
+
+    - name: Ustaw strefe czasowa
+      timezone:
+        name: Europe/Warsaw
+
+    - name: Utworz administratora
+      user:
+        name: martin
+        groups: sudo
+        append: true
+
+    - name: Dodaj klucz SSH
+      authorized_key:
+        user: martin
+        key: "{{ lookup('file', 'files/martin.pub') }}"
+
+    - name: Wylacz logowanie roota
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: 'PermitRootLogin no'
+        validate: 'sshd -t -f %s'
+      notify: Restart SSH
+
+    - name: Wylacz logowanie haslem
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication'
+        line: 'PasswordAuthentication no'
+        validate: 'sshd -t -f %s'
+      notify: Restart SSH
+
+    - name: Ustaw MaxAuthTries
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?MaxAuthTries'
+        line: 'MaxAuthTries 3'
+        validate: 'sshd -t -f %s'
+      notify: Restart SSH
+
+    - name: Wlacz automatyczne aktualizacje
+      service:
+        name: unattended-upgrades
+        enabled: true
+
+  handlers:
+
+    - name: Restart SSH
+      service:
+        name: ssh
+        state: reloaded
+

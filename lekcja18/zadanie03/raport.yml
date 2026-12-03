@@ -1,0 +1,13 @@
+---
+- name: Raport floty
+  hosts: all
+  gather_facts: true
+
+  tasks:
+
+    - name: Generuj raport
+      template:
+        src: raport.md.j2
+        dest: raport-floty.md
+      delegate_to: localhost
+      run_once: true

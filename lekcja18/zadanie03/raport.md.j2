@@ -1,0 +1,7 @@
+# Raport floty
+
+| Host | IP | System | Wersja | CPU | RAM MB | Grupy |
+|------|------|------|------|------|------|------|
+{% for host in groups['all'] %}
+| {{ host }} | {{ hostvars[host].ansible_default_ipv4.address | default('brak') }} | {{ hostvars[host].ansible_distribution }} | {{ hostvars[host].ansible_distribution_version }} | {{ hostvars[host].ansible_processor_vcpus }} | {{ hostvars[host].ansible_memtotal_mb }} | {{ hostvars[host].group_names | join(', ') }} |
+{% endfor %}

@@ -1,0 +1,10 @@
+---
+- name: Generate config
+  hosts: all
+
+  tasks:
+
+    - name: Create config file
+      template:
+        src: template.j2
+        dest: /tmp/app.conf
